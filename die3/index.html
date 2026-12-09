@@ -159,7 +159,7 @@ body.q .hero{padding:20px 0 22px} body.q .hero .kicker,body.q .hero h1,body.q .h
 
 <script>
 const WA = '491621636154';
-const KEY = 'wp_fragebogen_die3_v1';
+const KEY = 'wp_fragebogen_die3_v2';
 const ORTE = ['Rostock', 'Stralsund', 'Dorf Mecklenburg', 'Wismar', 'Neubrandenburg', 'Rügen', 'Neustrelitz', 'Schwerin', 'Greifswald'];
 const ROLES = {
   ce: { t: 'Kraftfahrer C/CE (m/w/d)', s: 'Für den Umzugsservice · Vollzeit, unbefristet', f: ['Unbefristeter Vertrag', '5-Tage-Woche Mo–Fr', 'Vorwiegend Nahverkehr', 'Überstunden mit Zuschlägen', 'Moderner Fuhrpark', 'Familiäres Team', 'Kostenfreie Parkplätze'] },
@@ -266,7 +266,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const $ = s => document.querySelector(s);
 let cur = 0;
 const role = () => st.role;
-const qsFor = (S, r) => S.q.map((x, j) => [...x, j]).filter(([, , o = {}]) => !o.r || o.r.includes(r));
+const qsFor = (S, r) => S.q.map((x, j) => [x[0], x[1] || '', x[2] || {}, j]).filter(([, , o]) => !o.r || o.r.includes(r));
 const isAd = (o, r) => o.a === true || (Array.isArray(o.a) && o.a.includes(r));
 const A = () => (st.a[role()] = st.a[role()] || {});
 const M = () => (st.meta[role()] = st.meta[role()] || { orte: [], anzahl: '' });
@@ -295,7 +295,7 @@ function render() {
       <div class="kicker" style="color:var(--blue)"><i></i><span>Etappe ${cur + 1}</span></div>
       <h3>${S.t}</h3><p class="intro">${S.i}</p>
       <span class="forrole">Stelle: ${esc(ROLES[r].t)}</span>
-      <div class="qs">${qsFor(S, r).map(([q, h, o = {}, j]) => {
+      <div class="qs">${qsFor(S, r).map(([q, h, o, j]) => {
         const id = cur + '_' + j, v = a[id] || {};
         const choice = !o.t || o.both;
         return `<div class="q" data-id="${id}">
